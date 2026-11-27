@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#0b0b0e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       /* Periwinkle palette built on #ccccff */
@@ -123,7 +123,7 @@
     .hero p.lead strong{color:var(--text);font-weight:500}
     .btn-row{display:flex;flex-wrap:wrap;gap:12px}
     .btn{
-      display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;
+      display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;
       font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;
       transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s;
     }
@@ -348,6 +348,36 @@
     @media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.tile.t-about{grid-row:span 2}}
     @media (max-width:560px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.tile.t-about,.tile.t-stack{grid-column:span 2}.tile{min-height:140px}}
 
+    /* ---------- language toggle + RTL ---------- */
+    .nav-right{display:flex;align-items:center;gap:8px}
+    .lang-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);
+      color:var(--text);font:600 .95rem 'IBM Plex Sans Arabic','Inter',sans-serif;cursor:pointer;transition:all .2s}
+    .lang-btn:hover{background:var(--p-90);color:var(--p-10);border-color:var(--p-90)}
+    html[lang=ar] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;line-height:1.8}
+    html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .brand,html[lang=ar] .tile .big,html[lang=ar] .clock,html[lang=ar] .job-when b{
+      font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;letter-spacing:0}
+    html[lang=ar] .hero h1{line-height:1.25;font-size:clamp(2.6rem,6.6vw,5.4rem)}
+    html[lang=ar] .rotator{height:1.4em}
+    html[lang=ar] .section-title{line-height:1.3}
+    html[lang=ar] .eyebrow,html[lang=ar] .p-kicker,html[lang=ar] .c-item small{letter-spacing:0;text-transform:none}
+    html[lang=ar] .eyebrow{font-size:.9rem}
+    html[lang=ar] .p-kicker{font-size:.82rem}
+    .job li{padding-left:0;padding-inline-start:20px}
+    .job li::before{left:auto;inset-inline-start:0}
+    html[dir=rtl] .job:hover{transform:translateX(-6px)}
+    html[dir=rtl] .c-item:hover{transform:translateX(-4px)}
+    html[dir=rtl] .btn svg,html[dir=rtl] .p-link .arr,html[dir=rtl] .more-work a{display:inline-block}
+    html[dir=rtl] .btn svg{transform:scaleX(-1)}
+    html[dir=rtl] .p-link .arr{transform:scaleX(-1)}
+    html[dir=rtl] .p-link:hover .arr{transform:scaleX(-1) translate(3px,-3px)}
+    html[dir=rtl] .live-dot{left:auto;right:14px}
+    html[dir=rtl] .cube-wrap{right:auto;left:26px}
+    html[dir=rtl] .thumb .layers{transform:rotateX(48deg) rotateZ(28deg) translateY(30px)}
+    html[dir=rtl] .project:hover .layers{transform:rotateX(52deg) rotateZ(22deg) translateY(10px)}
+    .marquee,.sphere-wrap,.stack-row,.hero-meta a,.p-link small{direction:ltr}
+    html[dir=rtl] .to-top{right:auto;left:22px}
+    html[dir=rtl] .field input[type=email]{direction:ltr;text-align:right}
+
     /* reveal */
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
     .reveal.in{opacity:1;transform:none}
@@ -430,8 +460,11 @@
       <li><a href="#education" data-s="education">Education</a></li>
       <li><a href="#contact" data-s="contact">Contact</a></li>
     </ul>
-    <a class="nav-cta" href="Roaa_Sultan_Frontend_Developer_CV.pdf" download>Download CV</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="nav-right">
+      <button class="lang-btn" id="langBtn" aria-label="التبديل إلى العربية">ع</button>
+      <a class="nav-cta" href="Roaa_Sultan_Frontend_Developer_CV.pdf" download>Download CV</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
   </nav>
 
   <main>
@@ -442,7 +475,7 @@
           <div class="status"><span class="pulse"></span>Open to frontend roles · Remote or Riyadh</div>
           <h1>
             <span class="line"><span>Roaa Sultan</span></span>
-            <span class="line"><span class="grad-text">Frontend</span></span>
+            <span class="line"><span class="grad-text" data-ar="مطوّرة">Frontend</span></span>
             <span class="line"><span><span class="rotator" id="rotator"><b class="on grad-text">Developer</b><b class="grad-text">3D Builder</b><b class="grad-text">UI Engineer</b></span></span></span>
           </h1>
           <p class="lead">I build responsive, production web apps with <strong>React, TypeScript and Next.js</strong>, from landing pages and 3D experiences to role-based dashboards. Comfortable on the full stack with ASP.NET, C# and SQL.</p>
@@ -467,7 +500,7 @@
       <div class="bento">
         <div class="tile t-about glass gborder reveal">
           <small>About</small>
-          <h3>I turn client needs into <span class="grad-text">clear, fast interfaces</span> and ship them.</h3>
+          <h3 data-ar="أحوّل احتياجات العملاء إلى <span class=&quot;grad-text&quot;>واجهات واضحة وسريعة</span> وأسلّمها جاهزة.">I turn client needs into <span class="grad-text">clear, fast interfaces</span> and ship them.</h3>
           <p>Frontend developer with a business-development background: I've built corporate websites, an IoT platform and hospital systems, and won clients through technical demos. I talk to customers as easily as to engineers.</p>
         </div>
         <div class="tile glass gborder reveal"><small>Live projects</small><b class="big grad-text" data-count="10">0</b></div>
@@ -477,14 +510,14 @@
         </div>
         <div class="tile glass gborder reveal">
           <div class="cube-wrap"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <small>Specialty</small><b style="font-family:'Space Grotesk';font-size:1.3rem;font-weight:600">3D web &amp;<br>dashboards</b>
+          <small>Specialty</small><b style="font-family:'Space Grotesk';font-size:1.3rem;font-weight:600" data-ar="تجارب ويب 3D<br>ولوحات تحكم">3D web &amp;<br>dashboards</b>
         </div>
         <div class="tile t-stack glass gborder reveal">
           <small>Daily stack</small>
-          <div class="stack-row"><span>Re</span><span>TS</span><span>Nx</span><span>3js</span><span>C#</span><span>SQL</span><span>Git</span></div>
+          <div class="stack-row"><span title="React">⚛</span><span title="TypeScript">TS</span><span title="Next.js">N</span><span title="Three.js">3D</span><span title="C#">C#</span><span title="SQL">SQL</span><span title="Git">Git</span></div>
         </div>
-        <div class="tile glass gborder reveal"><small>Systems for KFMC</small><b class="big grad-text" data-count="2">0</b></div>
-        <div class="tile glass gborder reveal"><small>Websites at Smartcat</small><b class="big grad-text" data-count="2">0</b></div>
+        <div class="tile glass gborder reveal"><small>Systems built for KFMC</small><b class="big grad-text" data-count="2">0</b></div>
+        <div class="tile glass gborder reveal"><small>Corporate websites at Smartcat</small><b class="big grad-text" data-count="2">0</b></div>
       </div>
     </div>
 
@@ -492,8 +525,8 @@
     <section id="work">
       <div class="wrap">
         <div class="eyebrow reveal"><span class="sec-num">01</span>Selected work</div>
-        <h2 class="section-title reveal">Projects you can <span class="grad-text">open and try</span></h2>
-        <p class="section-lead reveal">Real products and demos, each one live. Platforms, dashboards, e-commerce and 3D, built with Next.js, React and TypeScript.</p>
+        <h2 class="section-title reveal" data-ar="مشاريع <span class=&quot;grad-text&quot;>جاهزة للتجربة</span>">Projects you can <span class="grad-text">open and try</span></h2>
+        <p class="section-lead reveal">Real products and demos, most of them live. Platforms, dashboards, e-commerce and 3D, built with Next.js, React and TypeScript.</p>
 
         <div class="filters reveal" id="filters">
           <button class="filter on" data-f="all">All</button>
@@ -541,7 +574,7 @@
             <div class="p-body">
               <div class="p-kicker">Workflow · Paper to digital</div>
               <h3>Clearflow</h3>
-              <p>Clearance and permits flow: submission, reviewer approve/reject with reason, printable approval and an activity log.</p>
+              <p>Clearance and permit workflow: submission, reviewer approval or rejection with a reason, a printable approval and an activity log.</p>
               <div class="tags"><span>Next.js</span><span>TypeScript</span></div>
               <a class="p-link" href="https://clearflow-clearance-permits.vercel.app/" target="_blank" rel="noopener">Open demo <small>clearflow…vercel.app</small><span class="arr">↗</span></a>
             </div>
@@ -553,9 +586,9 @@
               <span class="live-dot"><i></i>Live</span><div class="layers"><i></i><i></i><i></i></div><span class="glyph">مرسال</span>
             </div>
             <div class="p-body">
-              <div class="p-kicker">Arabic-first · Job campaigns</div>
+              <div class="p-kicker">Arabic-first · Job applications</div>
               <h3>Mersal Jobs</h3>
-              <p>Email job-application tool: tailored messages, review, scheduled sending and reply tracking.</p>
+              <p>Arabic-first tool for email job applications: tailored messages, review, scheduled sending and reply tracking.</p>
               <div class="tags"><span>Next.js</span><span>Vercel</span><span>RTL</span></div>
               <a class="p-link" href="https://mersal-jobs-demo.vercel.app/" target="_blank" rel="noopener">Open demo <small>mersal-jobs-demo.vercel.app</small><span class="arr">↗</span></a>
             </div>
@@ -673,7 +706,7 @@
     <section id="experience">
       <div class="wrap">
         <div class="eyebrow reveal"><span class="sec-num">02</span>Experience</div>
-        <h2 class="section-title reveal">Where I've <span class="grad-text">shipped</span></h2>
+        <h2 class="section-title reveal" data-ar="خبرتي <span class=&quot;grad-text&quot;>العملية</span>">Where I've <span class="grad-text">shipped</span></h2>
         <p class="section-lead reveal">From corporate websites and an IoT platform to hospital systems that replaced paper workflows.</p>
 
         <div class="timeline">
@@ -725,7 +758,7 @@
         <div class="eyebrow reveal"><span class="sec-num">03</span>Toolkit</div>
         <div class="skills-top">
           <div>
-            <h2 class="section-title reveal">Skills &amp; <span class="grad-text">technologies</span></h2>
+            <h2 class="section-title reveal" data-ar="المهارات <span class=&quot;grad-text&quot;>والتقنيات</span>">Skills &amp; <span class="grad-text">technologies</span></h2>
             <p class="section-lead reveal">Frontend first, with enough backend to ship features end to end, and the client skills to turn needs into clear interfaces. Drag the sphere to spin it.</p>
           </div>
           <div class="sphere-wrap reveal" id="sphereWrap" aria-label="Skills sphere"><div class="sphere" id="sphere"></div></div>
@@ -758,7 +791,7 @@
     <section id="education">
       <div class="wrap">
         <div class="eyebrow reveal"><span class="sec-num">04</span>Education</div>
-        <h2 class="section-title reveal">Education &amp; <span class="grad-text">certificates</span></h2>
+        <h2 class="section-title reveal" data-ar="التعليم <span class=&quot;grad-text&quot;>والشهادات</span>">Education &amp; <span class="grad-text">certificates</span></h2>
         <div style="height:40px"></div>
 
         <div class="edu-grid">
@@ -791,16 +824,16 @@
     <section id="contact">
       <div class="wrap">
         <div class="eyebrow reveal"><span class="sec-num">05</span>Contact</div>
-        <h2 class="section-title reveal">Let's build <span class="grad-text">something together</span></h2>
-        <p class="section-lead reveal">Hiring for a frontend role or need a website, dashboard or 3D experience? Send me a message.</p>
+        <h2 class="section-title reveal" data-ar="لنبنِ <span class=&quot;grad-text&quot;>شيئاً معاً</span>">Let's build <span class="grad-text">something together</span></h2>
+        <p class="section-lead reveal">Hiring a frontend developer, or need a website, dashboard or 3D experience? Send me a message.</p>
 
         <div class="contact-grid">
           <div class="contact-info glass reveal">
             <h3>Reach me directly</h3>
             <p>I usually reply within a day.</p>
-            <a class="c-item" href="mailto:Ruasulttan@gmail.com"><i>✉</i><div><small>Email</small><span>Ruasulttan@gmail.com</span></div></a>
+            <a class="c-item" href="mailto:Ruasulttan@gmail.com"><i>✉</i><div><small>Email</small><span dir="ltr">Ruasulttan@gmail.com</span></div></a>
             <a class="c-item" href="https://www.linkedin.com/in/roaaasultan" target="_blank" rel="noopener"><i>in</i><div><small>LinkedIn</small><span>linkedin.com/in/roaaasultan</span></div></a>
-            <a class="c-item" href="tel:+966566439605"><i>☏</i><div><small>Phone</small><span>+966 56 643 9605</span></div></a>
+            <a class="c-item" href="tel:+966566439605"><i>☏</i><div><small>Phone</small><span dir="ltr">+966 56 643 9605</span></div></a>
             <a class="c-item" href="Roaa_Sultan_Frontend_Developer_CV.pdf" download><i>⇩</i><div><small>Résumé</small><span>Download CV (PDF)</span></div></a>
           </div>
 
@@ -964,8 +997,8 @@
       const mesh = new THREE.Mesh(g, m);
       const side = i % 2 ? 1 : -1;
       mesh.userData = {
-        x: isMobile ? side * (2.9 + Math.random()*0.4) : (side > 0 ? 5.2 + Math.random()*1.4 : -6.6 - Math.random()*0.8),
-        y: -5 - i * 4.2 + Math.random(),
+        x: isMobile ? side * (2.9 + Math.random()*0.4) : (side > 0 ? 5.6 + Math.random()*1.2 : -7.4 - Math.random()*0.6),
+        y: -8 - i * 4.2 + Math.random(),
         z: -2 - Math.random()*3,
         rs: 0.2 + Math.random()*0.5, ph: Math.random()*6.28
       };
@@ -1029,9 +1062,11 @@
       // hero: blob sits on the right on desktop, centered/behind on mobile
       // desktop: right of the text · tablet: top-right · phone: small, tucked into the top corner
       const aspect = innerWidth / innerHeight;
+      const sgn = document.documentElement.dir === 'rtl' ? -1 : 1;
       if (w > 1100)      { group.userData.baseX = 2.9;  group.userData.baseY = 0;   group.userData.baseS = 1; }
       else if (w > 700)  { group.userData.baseX = 1.6;  group.userData.baseY = 2.3; group.userData.baseS = 0.58; }
       else               { group.userData.baseX = 1.1;  group.userData.baseY = 3.0; group.userData.baseS = 0.36; }
+      group.userData.baseX *= sgn; group.userData.sgn = sgn;
       group.userData.heroFade = w > 1100 ? 1 : 0.55;
       if (aspect < 0.7) camera.fov = 55; else camera.fov = 45;
       camera.updateProjectionMatrix();
@@ -1041,6 +1076,7 @@
     group.scale.setScalar(group.userData.baseS);
     uniforms.uFade.value = group.userData.heroFade;
 
+    addEventListener('langchange', layout);
     addEventListener('resize', () => {
       camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
       renderer.setSize(innerWidth, innerHeight); layout();
@@ -1065,7 +1101,7 @@
       const s = scrollP;
       const wave = Math.sin(s * Math.PI * 2);
       const past = Math.min(scrollY / innerHeight, 1);
-      const tx = group.userData.baseX + past * (innerWidth > 1100 ? 1.6 : 0.6);
+      const tx = group.userData.baseX + past * (innerWidth > 1100 ? 1.6 : 0.6) * group.userData.sgn;
       const ty = group.userData.baseY + Math.cos(s*Math.PI*3) * 0.3;
       group.position.x += (tx - group.position.x) * 0.06;
       group.position.y += (ty - group.position.y) * 0.06;
@@ -1081,7 +1117,7 @@
       const travel = scrollY / innerHeight * 4.2 * 0.9;
       floaters.children.forEach(m => {
         const u = m.userData, tt = uniforms.uTime.value;
-        m.position.set(u.x + mouse.x*0.4 + Math.sin(tt*0.5+u.ph)*0.15, u.y + travel + Math.sin(tt*0.7+u.ph)*0.25, u.z);
+        m.position.set(u.x * group.userData.sgn + mouse.x*0.4 + Math.sin(tt*0.5+u.ph)*0.15, u.y + travel + Math.sin(tt*0.7+u.ph)*0.25, u.z);
         m.rotation.x += dt*u.rs*speed; m.rotation.y += dt*u.rs*1.3*speed;
       });
 
@@ -1111,6 +1147,42 @@
 
   <!-- ===== UI ===== -->
   <script>
+
+    // ---------- bilingual (EN / AR) ----------
+    const AR = {"Roaa Sultan": "رؤى سلطان", "Work": "أعمالي", "Experience": "الخبرات", "Skills": "المهارات", "Education": "التعليم", "Contact": "تواصل", "Download CV": "تحميل السيرة الذاتية", "Open to frontend roles · Remote or Riyadh": "متاحة لوظائف تطوير الواجهات · عن بُعد أو في الرياض", "Developer": "واجهات أمامية", "3D Builder": "تجارب 3D", "UI Engineer": "واجهات المستخدم", "I build responsive, production web apps with": "أبني تطبيقات ويب متجاوبة وجاهزة للإطلاق باستخدام", "React, TypeScript and Next.js": "React و TypeScript و Next.js", ", from landing pages and 3D experiences to role-based dashboards. Comfortable on the full stack with ASP.NET, C# and SQL.": "، من صفحات الهبوط وتجارب الـ 3D إلى لوحات التحكم متعددة الصلاحيات. وأعمل بارتياح على الواجهات الخلفية أيضاً باستخدام ASP.NET و C# و SQL.", "See my work": "أعمالي", "View CV": "السيرة الذاتية", "📍 Riyadh, Saudi Arabia": "📍 الرياض، المملكة العربية السعودية", "Scroll": "مرّر", "About": "نبذة", "Frontend developer with a business-development background: I've built corporate websites, an IoT platform and hospital systems, and won clients through technical demos. I talk to customers as easily as to engineers.": "مطوّرة واجهات أمامية بخلفية في تطوير الأعمال: بنيت مواقع لشركات ومنصة لإنترنت الأشياء وأنظمة لمستشفى، وكسبت عملاء من خلال العروض التقنية. أتحدث مع العملاء بنفس السهولة التي أتحدث بها مع المهندسين.", "Live projects": "مشاريع منشورة", "Clients won": "عملاء جدد", "Riyadh · local time": "الرياض · الوقت المحلي", "Specialty": "تخصصي", "Daily stack": "أدواتي اليومية", "Systems built for KFMC": "أنظمة لمدينة الملك فهد الطبية", "Corporate websites at Smartcat": "مواقع شركات في Smartcat", "Selected work": "أعمال مختارة", "Real products and demos, most of them live. Platforms, dashboards, e-commerce and 3D, built with Next.js, React and TypeScript.": "منتجات حقيقية ونماذج تجريبية، أغلبها منشور ومتاح. منصات ولوحات تحكم ومتاجر إلكترونية وتجارب 3D، مبنية بـ Next.js و React و TypeScript.", "All": "الكل", "Platforms": "منصات", "Websites & stores": "مواقع ومتاجر", "Tools": "أدوات", "Live": "منشور", "Live · Client": "منشور · عميل", "Internal · KFMC": "داخلي · KFMC", "Live demo": "نسخة تجريبية", "Smartcat · IoT & fleet platform": "Smartcat · منصة إنترنت الأشياء وإدارة الأساطيل", "Responsive website and dashboard screens for fleet, equipment, cold-chain, palm and energy services. Frontend structured for Laravel API and MySQL integration.": "موقع متجاوب وشاشات لوحة تحكم لخدمات الأساطيل والمعدات وسلاسل التبريد والنخيل والطاقة، بواجهة أمامية مهيأة للربط مع Laravel API و MySQL.", "Dashboards": "لوحات تحكم", "Visit site": "زيارة الموقع", "Open demo": "فتح العرض", "Visit store": "زيارة المتجر", "Open app": "فتح التطبيق", "Property platform · 3D tours": "منصة عقارية · جولات 3D", "Roaa Real Estate": "رؤى العقارية", "3D unit tours, payment calculator and viewing requests, plus a sales pipeline from lead to handover with owner approvals.": "جولات 3D داخل الوحدات، وحاسبة دفعات، وطلبات معاينة، مع مسار مبيعات من العميل المحتمل حتى التسليم وموافقات المالك.", "Workflow · Paper to digital": "سير عمل · من الورق إلى الرقمي", "Clearance and permit workflow: submission, reviewer approval or rejection with a reason, a printable approval and an activity log.": "سير عمل لإخلاء الطرف والتصاريح: تقديم الطلب، وقبول أو رفض المراجع مع ذكر السبب، وموافقة قابلة للطباعة، وسجل للنشاط.", "Arabic-first · Job applications": "عربي أولاً · طلبات التوظيف", "Mersal Jobs": "مرسال الوظائف", "Arabic-first tool for email job applications: tailored messages, review, scheduled sending and reply tracking.": "أداة عربية للتقديم على الوظائف عبر البريد: رسائل مخصصة لكل جهة، ومراجعة، وإرسال مجدول، وتتبع للردود.", "E-commerce · Bilingual": "متجر إلكتروني · ثنائي اللغة", "Athr Seen": "أثر سين", "3D Arabic-calligraphy sticker store in Arabic and English, with Mada, Visa and Apple Pay checkout.": "متجر ملصقات بالخط العربي بتصميم 3D، بالعربية والإنجليزية، مع الدفع عبر مدى وفيزا و Apple Pay.", "E-commerce": "تجارة إلكترونية", "Payments": "مدفوعات", "Client project · Education": "مشروع لعميل · تعليم", "Dar Al-Anwar Academy": "أكاديمية دار الأنوار", "Bilingual website for a Quran and Arabic academy in Jeddah: programs, teachers, library, online registration, packages and payments, plus an electronic tasbih.": "موقع ثنائي اللغة لأكاديمية لتعليم القرآن الكريم واللغة العربية في جدة: البرامج والمعلمات والمكتبة والتسجيل الإلكتروني والباقات والمدفوعات، مع مسبحة إلكترونية.", "Client project · Corporate website": "مشروع لعميل · موقع شركة", "Responsive company website with clean sections, service pages and a mobile-first layout.": "موقع شركة متجاوب بأقسام مرتبة وصفحات للخدمات وتصميم يبدأ من الجوال.", "Responsive": "متجاوب", "PWA · Drink ordering": "PWA · طلب المشروبات", "Installable PWA for ordering smart drinks: flavor customization, cooling levels and hydration tracking.": "تطبيق PWA قابل للتثبيت لطلب المشروبات الذكية: تخصيص النكهة، ومستوى التبريد، وتتبع شرب الماء.", "UI design": "تصميم واجهات", "Team productivity": "إنتاجية الفريق", "Task Board": "لوحة المهام", "Team task board with status columns, priorities and a review flow before tasks are closed.": "لوحة مهام للفريق بأعمدة حسب الحالة، وأولويات، ومرحلة مراجعة قبل إغلاق المهمة.", "Drag & drop": "سحب وإفلات", "King Fahad Medical City": "مدينة الملك فهد الطبية", "Research and course-evaluation system with 3 role-based portals, approvals, QR access, dashboards and PDF/Excel reports.": "نظام للأبحاث وتقييم الدورات بثلاث بوابات حسب الصلاحية، مع الموافقات والدخول عبر QR ولوحات التحكم وتقارير PDF و Excel.", "Internal hospital system · not publicly accessible": "نظام داخلي للمستشفى · غير متاح للعامة", "Email automation · Customer demo": "أتمتة البريد · نسخة عرض للعملاء", "MailFlow Email Scheduler": "MailFlow لجدولة البريد", "Configure a sender and SMTP, compose messages, manage recipients and attachments, and schedule campaigns by day, date and time with a live summary.": "إعداد المرسل و SMTP، وكتابة الرسائل، وإدارة المستلمين والمرفقات، وجدولة الحملات حسب اليوم والتاريخ والوقت مع ملخص مباشر.", "Scheduling": "جدولة", "Interactive demo": "عرض تفاعلي", "More builds": "أعمال أخرى", "Interactive 3D Portfolio": "معرض أعمال 3D تفاعلي", "Family Management app (web + Android)": "تطبيق إدارة الأسرة (ويب + أندرويد)", "From corporate websites and an IoT platform to hospital systems that replaced paper workflows.": "من مواقع الشركات ومنصة إنترنت الأشياء إلى أنظمة في مستشفى استبدلت المعاملات الورقية.", "Dec 2025 – Jun 2026": "ديسمبر 2025 – يونيو 2026", "Riyadh · Tamheer Program": "الرياض · برنامج تمهير", "IT Support Technician": "فنية دعم تقني", "Developed CRESENT end to end, a research and course-evaluation website (ASP.NET Web Forms, C#, SQL) with 3 role-based portals: administration, faculty and students.": "طوّرت نظام CRESENT بالكامل، وهو موقع للأبحاث وتقييم الدورات باستخدام ASP.NET Web Forms و C# و SQL، بثلاث بوابات حسب الصلاحية: الإدارة وأعضاء هيئة التدريس والطلاب.", "Built role workflows: evaluations, Standardized Patient requests, approvals, returns, status tracking and QR access.": "بنيت مسارات العمل لكل صلاحية: التقييمات، وطلبات المريض المعياري، والموافقات، والإرجاع، وتتبع الحالة، والدخول عبر QR.", "Built dashboards and PDF/Excel reports, and reworked e-forms based on user feedback.": "بنيت لوحات التحكم وتقارير PDF و Excel، وطوّرت النماذج الإلكترونية بناءً على ملاحظات المستخدمين.", "Dec 2023 – Dec 2025": "ديسمبر 2023 – ديسمبر 2025", "Riyadh · Remote": "الرياض · عن بُعد", "IT & Web Systems and Business Development Specialist": "أخصائية أنظمة تقنية ومواقع وتطوير أعمال", "Smartcat Company": "شركة Smartcat", "Built and launched 2 responsive corporate websites and the Roaahub interfaces in Next.js, React and TypeScript.": "بنيت وأطلقت موقعين متجاوبين للشركة وواجهات Roaahub باستخدام Next.js و React و TypeScript.", "Turned client needs into technical requirements and coordinated website, CRM and system improvements.": "حوّلت احتياجات العملاء إلى متطلبات تقنية، ونسّقت تحسينات الموقع ونظام CRM والأنظمة.", "Won 5 new clients through technical sales, preparing proposals and solution demos for each prospect.": "كسبت 5 عملاء جدد من خلال المبيعات التقنية، وأعددت العروض الفنية وعروض الحلول لكل عميل محتمل.", "Owned client follow-up, remote IT support, troubleshooting and delivery documentation.": "توليت متابعة العملاء والدعم التقني عن بُعد وحل المشكلات وتوثيق التسليم.", "Jan 2025 – May 2025": "يناير 2025 – مايو 2025", "Riyadh · Cooperative Training": "الرياض · تدريب تعاوني", "Full-Stack Web Developer": "مطوّرة ويب Full-Stack", "Built an electronic clearance and permit system (ASP.NET, C#, SQL, HTML, CSS, JavaScript) that replaced the paper process, with every request date-stamped and tracked.": "بنيت نظاماً إلكترونياً لإخلاء الطرف والتصاريح باستخدام ASP.NET و C# و SQL و HTML و CSS و JavaScript، حلّ محل الإجراء الورقي، مع تسجيل تاريخ كل طلب وتتبعه.", "Designed the UI, built end-to-end CRUD across modules, tested the flows and added PDF/Excel reporting.": "صممت الواجهة، وبنيت عمليات CRUD كاملة لكل الوحدات، واختبرت مسارات العمل، وأضفت تقارير PDF و Excel.", "Toolkit": "أدواتي", "Frontend first, with enough backend to ship features end to end, and the client skills to turn needs into clear interfaces. Drag the sphere to spin it.": "الواجهات الأمامية أولاً، مع خبرة كافية في الواجهات الخلفية لتسليم الميزات كاملة، ومهارات تعامل مع العملاء لتحويل احتياجاتهم إلى واجهات واضحة. اسحب الكرة لتدويرها.", "Frontend": "الواجهات الأمامية", "Backend & data": "الواجهات الخلفية والبيانات", "Workflow & product": "سير العمل والمنتج", "Responsive UI": "واجهات متجاوبة", "CRUD flows": "عمليات CRUD", "PDF / Excel export": "تصدير PDF / Excel", "Testing & debugging": "الاختبار وتصحيح الأخطاء", "Requirements gathering": "جمع المتطلبات", "Technical proposals": "العروض الفنية", "Solution demos": "عروض الحلول", "Arabic · Native": "العربية · اللغة الأم", "English · Good": "الإنجليزية · جيد", "3D UI": "واجهات 3D", "Diploma in Computer Science": "دبلوم علوم الحاسب", "Princess Nourah bint Abdulrahman University · 2025": "جامعة الأميرة نورة بنت عبدالرحمن · 2025", "Programming track": "مسار البرمجة", "GPA 4.05 / 5": "المعدل 4.05 من 5", "Excel Skills for Administrators": "مهارات Excel للإداريين", "King Fahad Medical City · 2026": "مدينة الملك فهد الطبية · 2026", "King Fahad Medical City · 2025–2026": "مدينة الملك فهد الطبية · 2025–2026", "View": "عرض", "Download": "تحميل", "Certificate of Appreciation": "شهادة شكر وتقدير", "On-the-Job Training": "التدريب على رأس العمل", "English for IT 1": "اللغة الإنجليزية لتقنية المعلومات 1", "Hiring a frontend developer, or need a website, dashboard or 3D experience? Send me a message.": "تبحث عن مطوّرة واجهات أمامية، أو تحتاج موقعاً أو لوحة تحكم أو تجربة 3D؟ أرسل لي رسالة.", "Reach me directly": "تواصل معي مباشرة", "I usually reply within a day.": "عادةً أردّ خلال يوم.", "Email": "البريد الإلكتروني", "LinkedIn": "لينكدإن", "Phone": "الجوال", "Résumé": "السيرة الذاتية", "Download CV (PDF)": "تحميل السيرة الذاتية (PDF)", "Name": "الاسم", "Message": "الرسالة", "Send message": "إرسال الرسالة", "Roaa Sultan · Built with Three.js": "رؤى سلطان · صُمّم باستخدام Three.js", "Back to top ↑": "العودة للأعلى ↑"};
+    const html = document.documentElement;
+    const skip = el => el.closest('script,style,.glyph,.sphere,.stack-row,[data-ar]');
+    const textNodes = [];
+    (function collect(){
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n; while ((n = w.nextNode())){
+        const k = n.nodeValue.trim();
+        if (k && AR[k] && !skip(n.parentElement)) textNodes.push({ n, en:n.nodeValue, ar:n.nodeValue.replace(k, AR[k].replace(/C#/g, '\u2066C#\u2069')) });
+      }
+    })();
+    const overrides = [...document.querySelectorAll('[data-ar]')].map(el => ({ el, en:el.innerHTML, ar:el.dataset.ar }));
+    const meta = {
+      en:{ title:'Roaa Sultan · Frontend Developer', toggle:'ع', toggleLabel:'التبديل إلى العربية' },
+      ar:{ title:'رؤى سلطان · مطوّرة واجهات أمامية', toggle:'EN', toggleLabel:'Switch to English' }
+    };
+    window.lang = 'en';
+    function setLang(l){
+      window.lang = l;
+      html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
+      textNodes.forEach(t => t.n.nodeValue = t[l]);
+      overrides.forEach(o => o.el.innerHTML = o[l]);
+      document.title = meta[l].title;
+      const b = document.getElementById('langBtn'); b.textContent = meta[l].toggle; b.setAttribute('aria-label', meta[l].toggleLabel);
+      try { localStorage.setItem('lang', l); } catch(e){}
+      dispatchEvent(new Event('langchange'));
+    }
+    window.t = (en, ar) => window.lang === 'ar' ? ar : en;
+    document.getElementById('langBtn').onclick = () => setLang(window.lang === 'ar' ? 'en' : 'ar');
+    let startLang = new URLSearchParams(location.search).get('lang');
+    if (!startLang){ try { startLang = localStorage.getItem('lang'); } catch(e){} }
+    if (!startLang) startLang = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+    if (startLang === 'ar') setLang('ar');
+
     document.getElementById('yr').textContent = new Date().getFullYear();
 
     // nav state + active link + back-to-top
@@ -1195,7 +1267,7 @@
 
     // 3D skills sphere
     (() => {
-      const words = ['React','TypeScript','Next.js','Three.js','JavaScript','Vite','PWA','HTML5','CSS3','REST APIs','ASP.NET','C#','SQL','MySQL','Git','GitHub','Dashboards','CRUD','PDF/Excel','Responsive','UI Design','3D Web','Figma-to-code','RTL / Arabic'];
+      const words = ['React','TypeScript','Next.js','Three.js','JavaScript','Vite','PWA','HTML5','CSS3','REST APIs','ASP.NET','C#','SQL','MySQL','Git','GitHub','Dashboards','CRUD','PDF/Excel','Responsive','UI Design','3D Web','RTL / Arabic'];
       const sphere = document.getElementById('sphere'), wrap = document.getElementById('sphereWrap');
       const els = words.map((w,i) => { const e = document.createElement('span'); e.textContent = w; if (i%3) e.className = 'alt'; sphere.appendChild(e); return e; });
       const n = words.length, pts = words.map((_,i) => {
@@ -1239,17 +1311,17 @@
     const form = document.getElementById('form'), msg = document.getElementById('formMsg'), btn = document.getElementById('sendBtn');
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      btn.disabled = true; const label = btn.firstChild.textContent; btn.firstChild.textContent = 'Sending… ';
+      btn.disabled = true; const label = btn.firstChild.textContent; btn.firstChild.textContent = t('Sending… ', 'جارٍ الإرسال… ');
       msg.className = 'form-msg';
       try {
         const res = await fetch(form.action, { method:'POST', headers:{ Accept:'application/json' }, body:new FormData(form) });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.success !== false){
-          msg.textContent = 'Thanks! Your message was sent. I\'ll get back to you soon.';
+          msg.textContent = t('Thanks! Your message was sent. I\'ll get back to you soon.', 'شكراً! وصلتني رسالتك، وسأرد عليك قريباً.');
           msg.className = 'form-msg ok'; form.reset();
         } else throw new Error();
       } catch {
-        msg.innerHTML = 'Message couldn\'t be sent. Please email me at <a href="mailto:Ruasulttan@gmail.com">Ruasulttan@gmail.com</a>.';
+        msg.innerHTML = t('Message couldn\'t be sent. Please email me at ', 'تعذّر إرسال الرسالة. راسلني على ') + '<a href="mailto:Ruasulttan@gmail.com">Ruasulttan@gmail.com</a>.';
         msg.className = 'form-msg err';
       } finally { btn.disabled = false; btn.firstChild.textContent = label; }
     });
